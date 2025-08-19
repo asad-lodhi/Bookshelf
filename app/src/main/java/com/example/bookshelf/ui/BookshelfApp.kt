@@ -55,7 +55,6 @@ fun BookshelfApp() {
                 },
             )
         }
-
         composable(route = Bookshelf.BookDetails.name) {
             DetailsScreen(
                 bookshelfUiState = bookshelfUiState,
@@ -66,29 +65,5 @@ fun BookshelfApp() {
                 }
             )
         }
-
     }
-
-
 }
-
-
-//@Preview(
-//    showBackground = true,
-//    showSystemUi = true
-//)
-//@Composable
-//fun BookshelfTopAppBarPreview() {
-//    BookshelfTheme {
-//        BookshelfTopAppBar(
-//            scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(),
-//            numberOfBooks = "10 books found",
-//            searchBarExpanded = false,
-//            onExpandedChange = {},
-//            query = "",
-//            onQueryChange = {},
-//            onSearch = {},
-//            clearQuery = {}
-//        )
-//    }
-//}

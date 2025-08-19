@@ -5,7 +5,6 @@ package com.example.bookshelf.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -43,6 +42,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
@@ -61,41 +61,33 @@ fun HomeScreen(
     onBackPressed: () -> Unit,
     retryAction: () -> Unit,
     onBookClicked: () -> Unit,
-    modifier: Modifier = Modifier,
-//    contentPadding: PaddingValues = PaddingValues(0.dp)
-){
+    modifier: Modifier = Modifier
+) {
     BackHandler(
         enabled = true,
         onBack = onBackPressed
     )
-    when(bookshelfUiState) {
+    when (bookshelfUiState) {
         is BookshelfUiState.Error ->
             ErrorScreen(
-            retryAction = retryAction,
-            modifier.fillMaxSize()
-        )
+                retryAction = retryAction,
+                modifier.fillMaxSize()
+            )
 
         is BookshelfUiState.Success ->
-//            ResultScreen(bookshelfUiState.books, modifier.padding(
-//                top = contentPadding.calculateTopPadding()))
-
-//            BookCard(book = bookshelfUiState.books, modifier = modifier.fillMaxSize())
-
             BooksGridScreen(
                 bookshelfViewModel = bookshelfViewModel,
                 books = bookshelfUiState.books,
                 onBookClicked = onBookClicked,
                 modifier = modifier
-//                    .background(MaterialTheme.colorScheme.primaryContainer)
             )
 
         else -> LoadingScreen(modifier.fillMaxSize())
-
     }
 }
 
 @Composable
-fun BookCard(book: Book, modifier:Modifier = Modifier) {
+fun BookCard(book: Book, modifier: Modifier = Modifier) {
     Card(
         modifier = modifier,
         elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
@@ -134,13 +126,12 @@ fun BooksGridScreen(
                 query = bookshelfViewModel.searchInput,
                 onQueryChange = bookshelfViewModel::updateSearch,
                 onSearch =
-                {
-                    coroutineScope.launch {
-                        verticalGridState.animateScrollToItem(0)
-                        bookshelfViewModel::onSearch.invoke("")
-                    }
-                }
-                ,
+                    {
+                        coroutineScope.launch {
+                            verticalGridState.animateScrollToItem(0)
+                            bookshelfViewModel::onSearch.invoke("")
+                        }
+                    },
                 numberOfBooks = "${bookshelfViewModel.numberOfBooks} books found",
                 searchBarExpanded = bookshelfViewModel.searchBarExpanded,
                 onExpandedChange = bookshelfViewModel::onExpandedChange,
@@ -166,7 +157,6 @@ fun BooksGridScreen(
                         book = book,
                         modifier = modifier
                             .padding(4.dp)
-//                .fillMaxWidth()
                             .aspectRatio(0.7f)
                             .clickable(
                                 onClick = {
@@ -181,146 +171,114 @@ fun BooksGridScreen(
     }
 }
 
-    @Composable
-    fun BookshelfTopAppBar(
-        scrollBehavior: TopAppBarScrollBehavior,
-        query: String,
-        onQueryChange: (String) -> Unit,
-        onSearch: (String) -> Unit,
-        numberOfBooks: String,
-        searchBarExpanded: Boolean,
-        onExpandedChange: (Boolean) -> Unit,
-        clearQuery: () -> Unit,
-        searchedItems: List<String>,
-        onHistoryItemClick: (String) -> Unit,
-        modifier: Modifier = Modifier
-    ) {
-        CenterAlignedTopAppBar(
-            scrollBehavior = scrollBehavior,
-            expandedHeight =
+@Composable
+fun BookshelfTopAppBar(
+    scrollBehavior: TopAppBarScrollBehavior,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onSearch: (String) -> Unit,
+    numberOfBooks: String,
+    searchBarExpanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    clearQuery: () -> Unit,
+    searchedItems: List<String>,
+    onHistoryItemClick: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    CenterAlignedTopAppBar(
+        scrollBehavior = scrollBehavior,
+        expandedHeight =
             if (searchBarExpanded) {
                 400.dp
             } else {
                 200.dp
             },
-            title = {
-                Column(
+        title = {
+            Column(
+                modifier = Modifier,
+                verticalArrangement = Arrangement.Top,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = stringResource(R.string.bookshelf),
+                    style = MaterialTheme.typography.displayLarge,
                     modifier = Modifier
-//                    .wrapContentHeight()
-                    ,
-                    verticalArrangement = Arrangement.Top,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = "Bookshelf",
-                        style = MaterialTheme.typography.displayLarge,
-                        modifier = Modifier
-                    )
-                    SearchBar(
-                        modifier = Modifier,
-                        inputField = {
-                            SearchBarDefaults.InputField(
-                                query = query,
-                                onQueryChange = onQueryChange,
-                                onSearch = onSearch,
-                                expanded = searchBarExpanded,
-                                onExpandedChange = onExpandedChange,
-                                placeholder = {
-                                    Text(text = "Search")
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Default.Search,
-                                        contentDescription = null
-                                    )
-                                },
-                                trailingIcon = {
-                                    if(searchBarExpanded) {
-                                        Icon(
-                                            modifier = Modifier.clickable {
-                                                if(query.isNotEmpty()) {
-                                                    clearQuery.invoke()
-                                                } else {
-                                                    onExpandedChange.invoke(false)
-                                                }
-                                            },
-                                            imageVector = Icons.Default.Close,
-                                            contentDescription = null
-                                        )
-                                    }
-
-                                }
-                            )
-                        },
-                        expanded = searchBarExpanded,
-                        onExpandedChange = onExpandedChange,
-                    ) {
-                        searchedItems.forEach {
-                            Row(
-                                modifier = Modifier
-                                    .padding(all = 14.dp)
-                                    .clickable(
-                                        onClick = {
-                                            onHistoryItemClick.invoke(it)
-                                        }
-                                    )
-                            ) {
+                )
+                SearchBar(
+                    modifier = Modifier,
+                    inputField = {
+                        SearchBarDefaults.InputField(
+                            query = query,
+                            onQueryChange = onQueryChange,
+                            onSearch = onSearch,
+                            expanded = searchBarExpanded,
+                            onExpandedChange = onExpandedChange,
+                            placeholder = {
+                                Text(text = stringResource(R.string.search))
+                            },
+                            leadingIcon = {
                                 Icon(
-                                    modifier = Modifier.padding(end = 10.dp),
-                                    imageVector = Icons.Default.History,
+                                    imageVector = Icons.Default.Search,
                                     contentDescription = null
                                 )
-                                Text(
-                                    text = it,
-                                )
+                            },
+                            trailingIcon = {
+                                if (searchBarExpanded) {
+                                    Icon(
+                                        modifier = Modifier.clickable {
+                                            if (query.isNotEmpty()) {
+                                                clearQuery.invoke()
+                                            } else {
+                                                onExpandedChange.invoke(false)
+                                            }
+                                        },
+                                        imageVector = Icons.Default.Close,
+                                        contentDescription = null
+                                    )
+                                }
+
                             }
+                        )
+                    },
+                    expanded = searchBarExpanded,
+                    onExpandedChange = onExpandedChange,
+                ) {
+                    searchedItems.forEach {
+                        Row(
+                            modifier = Modifier
+                                .padding(all = 14.dp)
+                                .clickable(
+                                    onClick = {
+                                        onHistoryItemClick.invoke(it)
+                                    }
+                                )
+                        ) {
+                            Icon(
+                                modifier = Modifier.padding(end = 10.dp),
+                                imageVector = Icons.Default.History,
+                                contentDescription = null
+                            )
+                            Text(
+                                text = it,
+                            )
                         }
-
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = numberOfBooks,
-                        style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier
-//                        .align(Alignment.CenterHorizontally)
-                    )
+
                 }
-            },
-            modifier = modifier
-//            .wrapContentHeight()
-        )
-    }
-
-@Composable
-fun ResultScreen(books:String, modifier: Modifier = Modifier) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier
-    ) {
-        Text(text = books)
-    }
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = numberOfBooks,
+                    style = MaterialTheme.typography.titleLarge
+                )
+            }
+        }
+    )
 }
-
-
-
-//@Preview(showBackground = true)
-//@Composable
-//fun BooksGridScreenPreview() {
-//    BookshelfTheme {
-//        val mockData = List(10) {
-//            Book(
-//                id = "$it",
-//                volumeInfo = BasicVolumeInfo()
-//            )
-//             }
-//        BooksGridScreen(books = mockData)
-//    }
-//}
 
 @Preview(showBackground = true)
 @Composable
 fun ErrorScreenPreview() {
     BookshelfTheme {
-        ErrorScreen(retryAction = {  })
+        ErrorScreen(retryAction = { })
     }
 }

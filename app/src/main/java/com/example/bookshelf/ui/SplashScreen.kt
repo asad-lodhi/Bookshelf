@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -44,26 +45,23 @@ fun SplashScreen(modifier: Modifier = Modifier) {
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-        ){
+        ) {
             Text(
-                text = "Powered by",
+                text = stringResource(R.string.powered_by),
                 color = colorResource(R.color.lighter_brown),
                 textAlign = TextAlign.Center,
                 modifier = Modifier
             )
             Text(
-                text = "Google Books API",
+                text = stringResource(R.string.google_books_api),
                 color = colorResource(R.color.lighter_brown),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier
             )
             Spacer(modifier = Modifier.height(16.dp))
-
         }
-
     }
-
 }
 
 @Composable
@@ -72,18 +70,15 @@ fun GradientBackground() {
         listOf(
             colorResource(R.color.light_brown),
             colorResource(R.color.dark_brown),
-            colorResource(R.color.darker_brown),
-//            colorResource(R.color.red_test),
-//            colorResource(R.color.yellow_test),
-//            colorResource(R.color.green_test),
-//            colorResource(R.color.blue_test)
+            colorResource(R.color.darker_brown)
         ),
         start = Offset(0f, 0f),
         end = Offset(0f, Float.POSITIVE_INFINITY)
     )
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(gradient)
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(gradient)
     )
 }
 

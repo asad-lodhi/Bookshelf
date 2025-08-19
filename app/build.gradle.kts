@@ -1,7 +1,3 @@
-
-import java.io.FileInputStream
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
@@ -24,16 +20,6 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-
-//        val properties = Properties()
-//        properties.load(project.rootProject.file("local.properties").inputStream())
-//
-//        buildConfigField(
-//            type = "String",
-//            name = "API_KEY",
-//            value = "\"${properties.getProperty("API_KEY_SOURCE")}\""
-//        )
-
     }
 
     buildTypes {
@@ -67,7 +53,6 @@ android {
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -88,8 +73,6 @@ dependencies {
     implementation(libs.coil)
     implementation(libs.androidx.navigation.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
-
-
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

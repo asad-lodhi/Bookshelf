@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Bookshelf</string>
+    <string name="no_description_found">no description found</string>
+    <string name="no_title_found">No Title Found</string>
+    <string name="bookshelf">Bookshelf</string>
+    <string name="search">Search</string>
+    <string name="powered_by">Powered by</string>
+    <string name="google_books_api">Google Books API</string>
 </resources>

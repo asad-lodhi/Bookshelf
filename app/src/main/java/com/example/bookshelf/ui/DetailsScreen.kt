@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -52,7 +53,6 @@ fun DetailsScreen(
                 book = bookshelfUiState.book,
                 modifier
             )
-
         else -> LoadingScreen(modifier.fillMaxSize())
     }
 }
@@ -74,7 +74,7 @@ fun BookDetailsScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = book.volumeInfo.title ?: "No Title Found",
+            text = book.volumeInfo.title ?: stringResource(R.string.no_title_found),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
@@ -84,7 +84,6 @@ fun BookDetailsScreen(
             overflow = TextOverflow.Ellipsis,
             maxLines = 2
         )
-
         AsyncImage(
             model = ImageRequest.Builder(context = LocalContext.current)
                 .data(book.volumeInfo.imageLinks?.thumbnail?.replace("http", "https"))
@@ -112,7 +111,7 @@ fun BookDetailsScreen(
                 )
         ) {
             Text(
-                text = book.volumeInfo.description ?: "no description found",
+                text = book.volumeInfo.description ?: stringResource(R.string.no_description_found),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Justify,
                 modifier = Modifier
@@ -122,12 +121,7 @@ fun BookDetailsScreen(
                     )
                     .padding(16.dp)
             )
-
         }
-
-
-//        Spacer(modifier = Modifier.height(12.dp))
-
     }
 }
 
@@ -139,7 +133,6 @@ fun DetailsScreenPreview() {
             book = BookDetail(
                 id = "",
                 volumeInfo = DetailedVolumeInfo()
-
             )
         )
     }

@@ -34,12 +34,9 @@ class ApiKeyInterceptor(private val apiKey: String) : Interceptor {
 private val httpLogging = HttpLoggingInterceptor()
 
 class DefaultAppContainer : AppContainer {
-
     private val baseUrl =
         "https://www.googleapis.com/books/v1/"
-
     private val json = Json { ignoreUnknownKeys = true }
-
     private val okHttpClient = OkHttpClient
         .Builder()
         .addInterceptor(
@@ -52,17 +49,14 @@ class DefaultAppContainer : AppContainer {
             )
         )
         .build()
-
     private val retrofit = Retrofit.Builder()
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .baseUrl(baseUrl)
         .client(okHttpClient)
         .build()
-
     private val retrofitService: BooksApiService by lazy {
         retrofit.create(BooksApiService::class.java)
     }
-
     override val booksRepository: BooksRepository by lazy {
         NetworkBooksRepository(retrofitService)
     }

@@ -26,30 +26,16 @@ sealed interface BookshelfUiState {
     object Loading : BookshelfUiState
 }
 
-//sealed interface BookDetailsUiState {
-//    data class Success(val book: Book) : BookDetailsUiState
-//    object Error : BookDetailsUiState
-//    object Loading : BookDetailsUiState
-//}
-
 class BookshelfViewModel(
     private val booksRepository: BooksRepository
 ) : ViewModel() {
-
     var bookshelfUiState: BookshelfUiState by mutableStateOf(BookshelfUiState.Loading)
         private set
-
-//    var booksSearched: String by mutableStateOf("inauthor:%22George+R+R+Martin")
     var searchInput: String by mutableStateOf("Game Of Thrones")
-
     var numberOfBooks: Int by mutableIntStateOf(0)
-
     var searchBarExpanded: Boolean by mutableStateOf(false)
-
     var searchedItems = mutableStateListOf<String>("Game Of Thrones")
-
     var bookId: String by mutableStateOf("")
-
 
     fun updateSearch(input: String) {
         searchInput = input
@@ -58,13 +44,12 @@ class BookshelfViewModel(
     fun onSearch(input: String) {
         searchBarExpanded = false
         getSearchedBooks()
-        if(searchedItems.contains(searchInput)) {
+        if (searchedItems.contains(searchInput)) {
             searchedItems.remove(searchInput)
             searchedItems.add(index = 0, searchInput)
         } else {
             searchedItems.add(index = 0, searchInput)
         }
-
     }
 
     fun onExpandedChange(expanded: Boolean) {
@@ -82,20 +67,12 @@ class BookshelfViewModel(
     fun getSearchedBooks() {
         viewModelScope.launch {
             bookshelfUiState = try {
-//                val listResult = BooksApi.retrofitService.getBooks()
-//                val booksRepository = NetworkBooksRepository()
-                /*TODO NEED TO SHOW NUMBER OF BOOKS FOUND*/
-//                val listResult = booksRepository.getBooks()
-//                BookshelfUiState.Success(
-//                    "${listResult.size} books found"
-//                )
-//                val result = booksRepository.getBooks()[0]
+                //Gets number of books found
                 val listResult = booksRepository.getBooks(query = searchInput)
 
                 numberOfBooks = listResult.size
 
                 BookshelfUiState.Success(
-//                    booksRepository.getBooks()[0]
                     books = listResult
                 )
                 //Caused from Internet connection issue
@@ -113,11 +90,8 @@ class BookshelfViewModel(
     fun getSelectedBook() {
         viewModelScope.launch {
             bookshelfUiState = try {
-
                 val result = booksRepository.getBook(query = bookId)
-
                 BookshelfUiState.SuccessBook(book = result)
-
             } catch (e: IOException) {
                 BookshelfUiState.Error
             } catch (e: HttpException) {
@@ -135,6 +109,5 @@ class BookshelfViewModel(
             }
         }
     }
-
 }
 
